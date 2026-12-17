@@ -16,7 +16,7 @@ import {
 
 import { useSeo } from "../../utils/seo";
 export function Snowboarding() {
-  useSeo({ title: "Gulmarg Snowboarding Courses & Prices", description: "Snowboarding courses in Gulmarg, Kashmir: 1-day experience, 3-day and 5-day courses with stay, meals and gear. Certified instructors. From ₹7,000.", image: "/images/winter/snowboarding/cover.jpg" });
+  useSeo({ title: "Gulmarg Snowboarding Courses", description: "Snowboarding courses in Gulmarg, Kashmir: 1-day experience, 3-day and 5-day courses with stay, meals and gear. Certified instructors. Enquire for dates and details.", image: "/images/winter/snowboarding/cover.jpg" });
 
   const enquiry = buildEnquiryLink("Snowboarding in Gulmarg");
   const info = snowboardingInfo;
@@ -35,7 +35,7 @@ export function Snowboarding() {
             href="#courses"
             className="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#FB923C] to-[#F97316] font-semibold shadow-lg"
           >
-            Courses & Pricing
+            View Courses
           </a>
           <WhatsAppButton href={enquiry} label="Ask on WhatsApp" />
         </div>
@@ -44,7 +44,7 @@ export function Snowboarding() {
 
       <JumpLinks
         links={[
-          { id: "courses", label: "Courses & pricing" },
+          { id: "courses", label: "Courses" },
           { id: "included", label: "Inclusions" },
           { id: "terrain", label: "Terrain" },
           { id: "gondola", label: "Gondola" },
@@ -54,12 +54,12 @@ export function Snowboarding() {
         ]}
       />
 
-      {/* COURSES & PRICING */}
+      {/* COURSES */}
       <Section
         id="courses"
-        title="Snowboarding Courses &"
-        highlight="Pricing"
-        intro="Prices are per person. All courses run with certified instructors in small groups."
+        title="Snowboarding"
+        highlight="Courses"
+        intro="All courses run with certified instructors in small groups. Message us for a quote and available dates."
       >
         {/* Desktop table */}
         <div className="hidden md:block overflow-hidden rounded-3xl border border-white/10">
@@ -67,7 +67,6 @@ export function Snowboarding() {
             <thead className="bg-white/10 text-sm uppercase tracking-wider text-white/60">
               <tr>
                 <th className="px-6 py-4">Course</th>
-                <th className="px-6 py-4">Price</th>
                 <th className="px-6 py-4">Includes</th>
                 <th className="px-6 py-4">Best for</th>
                 <th className="px-6 py-4" />
@@ -77,13 +76,12 @@ export function Snowboarding() {
               {snowboardingCourses.map((c) => (
                 <tr key={c.name} className="bg-white/[0.03]">
                   <td className="px-6 py-5 font-semibold">{c.name}</td>
-                  <td className="px-6 py-5 text-xl font-bold text-[#7DD3FC]">{c.price}</td>
                   <td className="px-6 py-5 text-white/75">{c.includes}</td>
                   <td className="px-6 py-5 text-white/75">{c.bestFor}</td>
                   <td className="px-6 py-5 text-right">
                     <WhatsAppButton
-                      href={buildBookingLink({ name: `Snowboarding – ${c.name}`, price: c.price, location: "Gulmarg" })}
-                      label="Book"
+                      href={buildBookingLink({ name: `Snowboarding – ${c.name}`, location: "Gulmarg" })}
+                      label="Enquire"
                       className="px-5 py-2.5 text-sm"
                     />
                   </td>
@@ -97,10 +95,7 @@ export function Snowboarding() {
         <div className="md:hidden space-y-4">
           {snowboardingCourses.map((c) => (
             <Card key={c.name}>
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="text-lg font-bold leading-snug">{c.name}</h3>
-                <p className="text-2xl font-bold text-[#7DD3FC] shrink-0">{c.price}</p>
-              </div>
+              <h3 className="text-lg font-bold leading-snug">{c.name}</h3>
               <dl className="mt-3 space-y-2 text-sm">
                 <div>
                   <dt className="text-white/50">Includes</dt>
@@ -112,8 +107,8 @@ export function Snowboarding() {
                 </div>
               </dl>
               <WhatsAppButton
-                href={buildBookingLink({ name: `Snowboarding – ${c.name}`, price: c.price, location: "Gulmarg" })}
-                label="Book this course"
+                href={buildBookingLink({ name: `Snowboarding – ${c.name}`, location: "Gulmarg" })}
+                label="Enquire about this course"
                 className="w-full mt-5"
               />
             </Card>
@@ -150,13 +145,12 @@ export function Snowboarding() {
         <div className="grid md:grid-cols-2 gap-5">
           <Card>
             <h3 className="text-xl font-bold mb-2">Equipment rental</h3>
-            <p className="text-white/60 text-sm mb-4">Board gear is already included in our courses. Daily rental rates in Gulmarg:</p>
+            <p className="text-white/60 text-sm mb-4">Board gear is already included in our courses. You can also rent in Gulmarg — ask us for details:</p>
             <div className="divide-y divide-white/10">
               {info.rental.map((r) => (
-                <div key={r.item} className="flex justify-between gap-4 py-3 text-sm">
-                  <span className="text-white/80">{r.item}</span>
-                  <span className="font-semibold text-[#7DD3FC] shrink-0">{r.price}</span>
-                </div>
+                <p key={r.item} className="py-3 text-sm text-white/80">
+                  {r.item}
+                </p>
               ))}
             </div>
           </Card>
@@ -238,7 +232,7 @@ export function Snowboarding() {
         </div>
       </Section>
 
-      {/* PACKING + PRICE FACTORS */}
+      {/* PACKING + QUOTE FACTORS */}
       <Section id="packing" title="Packing" highlight="Checklist">
         <div className="grid md:grid-cols-3 gap-5">
           <Card className="md:col-span-2">
@@ -250,7 +244,7 @@ export function Snowboarding() {
             </div>
           </Card>
           <Card>
-            <h3 className="text-xl font-bold mb-5">What affects the price</h3>
+            <h3 className="text-xl font-bold mb-5">What your quote depends on</h3>
             <CheckList items={info.priceFactors} variant="plain" />
           </Card>
         </div>

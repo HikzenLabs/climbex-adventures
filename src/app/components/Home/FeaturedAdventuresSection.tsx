@@ -98,7 +98,7 @@ export function FeaturedAdventuresSection() {
                   <p className="text-white/60 text-sm mt-1">{a.meta}</p>
 
                   <div className="flex justify-between items-center mt-4">
-                    <span className="text-xl md:text-2xl font-bold text-[#7DD3FC]">{a.price}</span>
+                    <span className="font-semibold text-[#7DD3FC]">Enquire</span>
                     <span className="flex items-center gap-1 text-sm text-white/70">
                       View <ArrowRight className="w-4 h-4" />
                     </span>

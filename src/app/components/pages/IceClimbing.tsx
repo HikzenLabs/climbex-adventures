@@ -31,7 +31,7 @@ export function IceClimbing() {
     { label: "Duration", value: info.course.duration },
     { label: "Level", value: info.course.level },
     { label: "Age", value: info.course.age },
-    { label: "Price", value: info.course.price },
+    { label: "Season", value: "Late Dec – mid Feb" },
   ];
 
   return (
@@ -92,7 +92,7 @@ export function IceClimbing() {
                 </div>
               ))}
             </div>
-            <WhatsAppButton href={booking} label="Enquire & Book" className="w-full mt-6" />
+            <WhatsAppButton href={booking} label="Enquire Now" className="w-full mt-6" />
           </Card>
         </div>
       </Section>
