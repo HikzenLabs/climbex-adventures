@@ -19,7 +19,7 @@ import {
 
 import { useSeo } from "../../utils/seo";
 export function Skiing() {
-  useSeo({ title: "Skiing in Gulmarg – Courses & Packages", description: "Learn to ski in Gulmarg, Kashmir with JIM&WS and IISM certified instructors. 1-day, 5-day and 7-day ski courses and backcountry skiing. From ₹4,500.", image: "/images/winter/skiing/cover.jpg" });
+  useSeo({ title: "Skiing in Gulmarg – Courses & Packages", description: "Learn to ski in Gulmarg, Kashmir with JIM&WS and IISM certified instructors. 1-day, 5-day and 7-day ski courses and backcountry skiing. Enquire for dates and details.", image: "/images/winter/skiing/cover.jpg" });
 
   const enquiry = buildEnquiryLink("Skiing in Gulmarg");
 
@@ -95,16 +95,8 @@ export function Skiing() {
                       {p.location}
                     </span>
                   </div>
-                  <div className="flex items-end justify-between mt-auto pt-5">
-                    <div>
-                      {p.originalPrice && (
-                        <p className="text-xs text-white/40 line-through">{p.originalPrice}</p>
-                      )}
-                      <p className="text-2xl font-bold text-[#7DD3FC]">
-                        {p.price}
-                        <span className="text-xs text-white/50 font-normal"> /person</span>
-                      </p>
-                    </div>
+                  <div className="flex items-center justify-between mt-auto pt-5">
+                    <span className="font-semibold text-[#7DD3FC]">Enquire</span>
                     <span className="flex items-center gap-1 text-sm text-white/70">
                       Details <ArrowRight className="w-4 h-4" />
                     </span>
@@ -168,14 +160,13 @@ export function Skiing() {
           <Card>
             <h3 className="text-xl font-bold mb-2">Ski clothing rental</h3>
             <p className="text-white/60 text-sm mb-4">
-              Skis, boots and poles are included in all our packages. Clothing can be rented in Gulmarg:
+              Skis, boots and poles are included in all our packages. Clothing can be rented in Gulmarg — ask us for details:
             </p>
             <div className="divide-y divide-white/10">
               {skiingInfo.rental.map((r) => (
-                <div key={r.item} className="flex justify-between py-3 text-sm">
-                  <span className="text-white/80">{r.item}</span>
-                  <span className="font-semibold text-[#7DD3FC]">{r.price}</span>
-                </div>
+                <p key={r.item} className="py-3 text-sm text-white/80">
+                  {r.item}
+                </p>
               ))}
             </div>
           </Card>

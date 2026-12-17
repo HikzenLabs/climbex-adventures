@@ -24,7 +24,9 @@ export function buildBookingLink({
     `I would like to book *${name}*.`,
     ...details,
     `Link: ${window.location.href}`,
-    "Please share the available dates and booking details.",
+    price
+      ? "Please share the available dates and booking details."
+      : "Please share the price, available dates and booking details.",
   ].join("\n");
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -36,7 +38,7 @@ export function buildEnquiryLink(topic: string) {
     "Hi Climbex Adventures,",
     `I'm interested in *${topic}*.`,
     `Link: ${window.location.href}`,
-    "Please share the available dates and details.",
+    "Please share the price, available dates and details.",
   ].join("\n");
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

@@ -24,14 +24,14 @@ export function SkiPackageDetails() {
     pkg
       ? {
           title: `${pkg.name} – Gulmarg`,
-          description: `${pkg.tagline}. ${pkg.duration} in Gulmarg, Kashmir with JIM&WS / IISM certified instructors. ${pkg.price} per person.`,
+          description: `${pkg.tagline}. ${pkg.duration} in Gulmarg, Kashmir with JIM&WS / IISM certified instructors. Enquire for dates and details.`,
           image: pkg.image,
-          jsonLd: tripJsonLd(pkg.name, pkg.overview, pkg.price),
+          jsonLd: tripJsonLd(pkg.name, pkg.overview, undefined),
         }
       : { title: "Page not found", noindex: true }
   );
 
-  // Leave room under the footer for the sticky mobile "Book Now" bar.
+  // Leave room under the footer for the sticky mobile "Enquire Now" bar.
   useEffect(() => {
     document.body.classList.add("pb-20", "md:pb-0");
     return () => document.body.classList.remove("pb-20", "md:pb-0");
@@ -44,7 +44,6 @@ export function SkiPackageDetails() {
   const bookingLink = buildBookingLink({
     name: pkg.name,
     duration: pkg.duration,
-    price: pkg.price,
     location: pkg.location,
   });
 
@@ -95,13 +94,12 @@ export function SkiPackageDetails() {
             </Card>
           </div>
 
-          {/* RIGHT – price card (desktop) */}
+          {/* RIGHT – enquiry card (desktop) */}
           <div className="hidden md:block">
             <Card className="sticky top-24">
-              {pkg.originalPrice && <p className="text-sm text-white/40 line-through">{pkg.originalPrice}</p>}
-              <p className="text-4xl font-bold text-[#7DD3FC]">{pkg.price}</p>
-              <p className="text-white/50 text-sm">per person</p>
-              <WhatsAppButton href={bookingLink} label="Book Now" className="w-full mt-6" />
+              <p className="text-2xl font-bold text-[#7DD3FC]">Interested in this package?</p>
+              <p className="text-white/60 text-sm mt-2">Message us for a quote and available dates.</p>
+              <WhatsAppButton href={bookingLink} label="Enquire Now" className="w-full mt-6" />
               <p className="text-xs text-white/40 mt-4">
                 We'll confirm dates and availability on WhatsApp. No payment needed to enquire.
               </p>
@@ -158,21 +156,20 @@ export function SkiPackageDetails() {
                 <WinterImage src={p.image || winterImages.skiing} alt={p.name} className="w-full h-32 object-cover" />
                 <div className="p-4">
                   <p className="font-semibold leading-snug">{p.name}</p>
-                  <p className="text-[#7DD3FC] font-bold mt-1">{p.price}</p>
+                  <p className="text-white/60 text-sm mt-1">{p.duration}</p>
                 </div>
               </Link>
             ))}
         </div>
       </Section>
 
-      {/* STICKY MOBILE BOOK BAR */}
+      {/* STICKY MOBILE ENQUIRY BAR */}
       <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0B1F33]/95 backdrop-blur-xl border-t border-white/10 px-4 py-3 flex items-center justify-between gap-3">
         <div>
-          {pkg.originalPrice && <p className="text-[11px] text-white/40 line-through leading-none">{pkg.originalPrice}</p>}
-          <p className="text-xl font-bold text-[#7DD3FC] leading-tight">{pkg.price}</p>
-          <p className="text-[11px] text-white/50 leading-none">per person</p>
+          <p className="text-sm font-semibold text-[#7DD3FC] leading-tight">Get a quote</p>
+          <p className="text-[11px] text-white/50 mt-1 leading-none">on WhatsApp</p>
         </div>
-        <WhatsAppButton href={bookingLink} label="Book Now" className="px-6 py-3" />
+        <WhatsAppButton href={bookingLink} label="Enquire Now" className="px-6 py-3" />
       </div>
     </div>
   );

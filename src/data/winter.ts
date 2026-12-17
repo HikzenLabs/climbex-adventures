@@ -1,6 +1,5 @@
 // Winter adventures content: skiing, snowboarding and ice climbing.
-// Prices currently mirror Cliffhangers India's 2025–26 listings (agreed with them);
-// update here when Climbex finalises its own pricing.
+// Winter prices are deliberately not published: guests enquire on WhatsApp instead.
 
 // ---------------------------------------------------------------------------
 // IMAGES
@@ -51,8 +50,6 @@ export interface WinterPackage {
   level: string;
   duration: string;
   training: string;
-  price: string;
-  originalPrice?: string;
   location: string;
   image: string;
   overview: string;
@@ -77,8 +74,6 @@ export const skiPackages: WinterPackage[] = [
     level: "Beginner",
     duration: "5 Days / 4 Nights",
     training: "3 days, 9 AM – 4 PM",
-    price: "₹22,950",
-    originalPrice: "₹24,000",
     location: "Gulmarg",
     image: "/images/winter/skiing/5-day.jpg",
     overview:
@@ -132,7 +127,7 @@ export const skiPackages: WinterPackage[] = [
     ],
     notes: [
       "This course gets you skiing independently on beginner slopes only. Higher slopes and backcountry need further training.",
-      "Ski clothing (goggles, gloves, jacket, trousers) can be rented in Gulmarg — see rental rates below.",
+      "Ski clothing (goggles, gloves, jacket, trousers) can be rented in Gulmarg — ask us for details.",
     ],
     faqs: [
       {
@@ -154,8 +149,6 @@ export const skiPackages: WinterPackage[] = [
     level: "Beginner to Intermediate",
     duration: "7 Days / 6 Nights",
     training: "5 days, 9 AM – 4 PM",
-    price: "₹33,250",
-    originalPrice: "₹35,000",
     location: "Gulmarg",
     image: "/images/winter/skiing/7-day.jpg",
     overview:
@@ -221,7 +214,7 @@ export const skiPackages: WinterPackage[] = [
       "Personal expenses",
     ],
     notes: [
-      "Ski clothing (goggles, gloves, jacket, trousers) can be rented in Gulmarg — see rental rates below.",
+      "Ski clothing (goggles, gloves, jacket, trousers) can be rented in Gulmarg — ask us for details.",
     ],
   },
   {
@@ -233,8 +226,6 @@ export const skiPackages: WinterPackage[] = [
     level: "All levels",
     duration: "1 Day (book multiple days if you like)",
     training: "1 day with an instructor",
-    price: "₹4,500",
-    originalPrice: "₹5,500",
     location: "Gulmarg",
     image: "/images/winter/skiing/1-day.jpg",
     overview:
@@ -262,8 +253,6 @@ export const skiPackages: WinterPackage[] = [
     level: "Advanced",
     duration: "Custom — planned around your group",
     training: "Guided backcountry days",
-    price: "₹60,000",
-    originalPrice: "₹80,000",
     location: "Gulmarg",
     image: "/images/winter/skiing/backcountry.jpg",
     overview:
@@ -382,10 +371,10 @@ export const skiingInfo = {
     },
   ],
   rental: [
-    { item: "Ski goggles", price: "₹200 / day" },
-    { item: "Ski jacket", price: "₹300 / day" },
-    { item: "Ski trousers", price: "₹200 / day" },
-    { item: "Ski gloves", price: "₹100 / day" },
+    { item: "Ski goggles" },
+    { item: "Ski jacket" },
+    { item: "Ski trousers" },
+    { item: "Ski gloves" },
   ],
   heliSkiing:
     "Heli-skiing in Gulmarg is run by Kashmir Heliski: a helicopter drops experienced skiers high on the range for untracked powder, with expert guides and full avalanche-safety equipment. It is suited to strong skiers only — ask us and we will help you plan it alongside your trip.",
@@ -434,7 +423,7 @@ export const skiingInfo = {
     },
     {
       q: "How much does skiing in Gulmarg cost?",
-      a: "Skiing For A Day is ₹4,500 per person. The 5 Days / 4 Nights beginner course is ₹22,950 and the 7 Days / 6 Nights course is ₹33,250, including stay, breakfast, dinner, training and ski equipment. Backcountry programmes start at ₹60,000.",
+      a: "It depends on the course, your dates and your group size. Message us on WhatsApp and we'll send you a quote. The 5-day and 7-day courses include stay, breakfast, dinner, training and ski equipment.",
     },
     {
       q: "How long does it take to learn skiing?",
@@ -465,19 +454,16 @@ export const skiingInfo = {
 export const snowboardingCourses = [
   {
     name: "5-Day Intensive Course",
-    price: "₹33,000",
     includes: "Training + Stay + Meals + Equipment",
     bestFor: "Serious beginners to intermediate riders",
   },
   {
     name: "3-Day Quick Course",
-    price: "₹21,000",
     includes: "Training + Stay + Meals + Equipment",
     bestFor: "Weekend riders and time-limited visitors",
   },
   {
     name: "Snowboarding Experience (1 Day)",
-    price: "₹7,000",
     includes: "Introductory training + Equipment",
     bestFor: "First-time riders who want a taste",
   },
@@ -531,11 +517,11 @@ export const snowboardingInfo = {
     "Personal expenses and shopping",
   ],
   rental: [
-    { item: "Complete snowboard setup (board, boots, bindings)", price: "from ₹1,400 / day" },
-    { item: "Ski goggles", price: "₹200 / day" },
-    { item: "Waterproof jacket", price: "₹300 / day" },
-    { item: "Insulated trousers", price: "₹200 / day" },
-    { item: "Thermal gloves", price: "₹100 / day" },
+    { item: "Complete snowboard setup (board, boots, bindings)" },
+    { item: "Ski goggles" },
+    { item: "Waterproof jacket" },
+    { item: "Insulated trousers" },
+    { item: "Thermal gloves" },
   ],
   advanced: [
     "Backcountry snowboarding tours beyond the resort boundary",
@@ -634,7 +620,7 @@ export const snowboardingInfo = {
   faqs: [
     {
       q: "How much does a snowboarding course in Gulmarg cost?",
-      a: "A 1-day Snowboarding Experience is ₹7,000 (training + equipment). The 3-Day Quick Course is ₹21,000 and the 5-Day Intensive Course is ₹33,000 — both include training, stay, breakfast, dinner and all board equipment.",
+      a: "It depends on the course, your dates and your group size. Message us on WhatsApp and we'll send you a quote. The 3-day and 5-day courses include training, stay, breakfast, dinner and all board equipment; the 1-day experience includes training and equipment.",
     },
     {
       q: "Where do beginners snowboard in Gulmarg?",
@@ -646,7 +632,7 @@ export const snowboardingInfo = {
     },
     {
       q: "Can I rent a snowboard in Gulmarg?",
-      a: "Yes. A complete setup (board, boots and bindings) starts from around ₹1,400 per day; branded kits cost more. Equipment is already included in all our courses.",
+      a: "Yes. Complete setups (board, boots and bindings) and clothing can be rented — message us for details. Equipment is already included in all our courses.",
     },
     {
       q: "Is snowboarding hard for beginners?",
@@ -685,7 +671,6 @@ export const iceClimbingInfo = {
   ],
   course: {
     name: "Beginner Ice Climbing Course | 3 Days",
-    price: "Price on request",
     duration: "3 Days",
     location: "Pahalgam, Kashmir",
     level: "Beginner — no experience needed",
@@ -888,7 +873,6 @@ export const featuredWinter = [
     activity: "Winter Expedition",
     name: "Winter Zanskar Circuit",
     meta: "6 Days · Dec – Jan · Kashmir, Suru & Zanskar",
-    price: "On request",
     image: "/images/travel/ladakh/winter-zanskar/1.jpg",
   },
   {
@@ -897,7 +881,6 @@ export const featuredWinter = [
     activity: "Skiing",
     name: "Beginner Ski Course",
     meta: "5 Days / 4 Nights · Gulmarg",
-    price: "₹22,950",
     image: skiPackages[0].image,
   },
   {
@@ -906,7 +889,6 @@ export const featuredWinter = [
     activity: "Snowboarding",
     name: "3-Day Snowboarding Course",
     meta: "Stay + meals + gear · Gulmarg",
-    price: "₹21,000",
     image: winterImages.snowboardingCard,
   },
   {
@@ -915,7 +897,6 @@ export const featuredWinter = [
     activity: "Ice Climbing",
     name: "Beginner Ice Climbing Course",
     meta: "3 Days · Pahalgam",
-    price: "On request",
     image: winterImages.iceClimbing,
   },
   {
@@ -924,7 +905,6 @@ export const featuredWinter = [
     activity: "Skiing",
     name: "Complete Ski Course",
     meta: "7 Days / 6 Nights · Gulmarg",
-    price: "₹33,250",
     image: skiPackages[1].image,
   },
   {
@@ -933,7 +913,6 @@ export const featuredWinter = [
     activity: "Skiing",
     name: "Skiing For A Day",
     meta: "1 Day · Gulmarg",
-    price: "₹4,500",
     image: skiPackages[2].image,
   },
   {
@@ -942,7 +921,6 @@ export const featuredWinter = [
     activity: "Skiing",
     name: "Backcountry Skiing",
     meta: "Guided off-piste · Gulmarg",
-    price: "₹60,000",
     image: skiPackages[3].image,
   },
 ];
